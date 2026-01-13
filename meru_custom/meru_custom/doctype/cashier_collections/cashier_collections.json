@@ -1,0 +1,176 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:reference",
+ "creation": "2026-01-12 14:05:22.036848",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "column_break_1",
+  "into_cash_bank_account",
+  "section_break_1",
+  "item_liability_account",
+  "column_break_2",
+  "amount",
+  "section_break_2",
+  "memo_remarks",
+  "section_break_3",
+  "date_of_deposit",
+  "column_break_3",
+  "reference",
+  "journal_entry",
+  "section_break_4",
+  "select_payment_mode",
+  "column_break_rbia",
+  "chequempesa_no"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "into_cash_bank_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Into Cash/Bank Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_1",
+   "fieldtype": "Section Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "item_liability_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item/Liability Account",
+   "link_filters": "[[\"Account\",\"account_type\",\"=\",\"Receivable\"]]",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_2",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "memo_remarks",
+   "fieldtype": "Small Text",
+   "label": "Memo/Remarks"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "date_of_deposit",
+   "fieldtype": "Date",
+   "label": "Date of Deposit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference",
+   "unique": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Payment Mode"
+  },
+  {
+   "fieldname": "select_payment_mode",
+   "fieldtype": "Select",
+   "label": "Select Payment Mode",
+   "options": "CASH\nCHEQUE\nPaybill",
+   "reqd": 1
+  },
+  {
+   "bold": 1,
+   "depends_on": "eval:doc.select_payment_mode != \"CASH\"",
+   "fieldname": "chequempesa_no",
+   "fieldtype": "Data",
+   "label": "Cheque No / Mpesa Transaction No.",
+   "mandatory_depends_on": "eval:doc.select_payment_mode != \"CASH\""
+  },
+  {
+   "fieldname": "column_break_rbia",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [
+  {
+   "is_child_table": 1,
+   "link_doctype": "Journal Entry",
+   "link_fieldname": "cheque_no",
+   "parent_doctype": "Journal Entry",
+   "table_fieldname": "accounts"
+  }
+ ],
+ "modified": "2026-01-12 16:21:27.392575",
+ "modified_by": "Administrator",
+ "module": "Meru Custom",
+ "name": "Cashier Collections",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

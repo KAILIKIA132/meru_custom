@@ -23,6 +23,7 @@ app_license = "mit"
 
 # Includes in <head>
 # ------------------
+app_include_css = "/assets/meru_custom/css/theme.css"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/meru_custom/css/meru_custom.css"
